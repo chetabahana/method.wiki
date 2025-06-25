@@ -14,7 +14,7 @@ from pythonCode import *
 from datetime import datetime
 
 
-script, output, action_path = argv
+script, output, id, param = argv
 
 # Number parameters for the range of numbers to be tested
 lower_bound = 0#Decimal( str(input("What is the lower bound? ")) )
@@ -65,24 +65,41 @@ while (current.val <= upper_bound):
 
 
 # write contents to file/process etc.
+fibbo_path = 'user_data/strategies/fibbo.json'
 output_path = 'user_data/ft_client/test_client/results/{}'.format(output)
 
-# Load your JSON data
-with open(output_path, "r") as f:
-    data = json.load(f)
+# First load the JSON files
+with open(fibbo_path, "r") as fibbo_file:
+    fibbo = json.load(fibbo_file)
 
-counter = 0
+with open(output_path, "r") as output_file:
+    data = json.load(output_file)
+
+builder = params.ParamBuilder(param, fibbo, epochs=30)
+params = builder.build()
+
+counter = 1
 for org in data:
     new_org = {}
     for key, value in org.items():
         # Insert 'spin' before 'key1'
         if key == "key1":
             new_org["spin"] = utilities.get_val_spin(finished[counter])
+            # Add span field if counter matches id
+            if counter == int(id):
+                new_org["span"] = params
             counter += 1
 
         # Handle key1 and key2 by wrapping each item with a spin
         if key in ["key1", "key2"] and isinstance(value, list):
-            new_org[key] = [{"name": item, "spin": utilities.get_val_spin(finished[counter + i])} for i, item in enumerate(value)]
+            new_items = []
+            for i, item in enumerate(value):
+                item_dict = {"name": item, "spin": utilities.get_val_spin(finished[counter + i])}
+                # Add span field if counter matches id
+                if (counter + i) == int(id):
+                    item_dict["span"] = params
+                new_items.append(item_dict)
+            new_org[key] = new_items
             counter += len(value)
         else:
             new_org[key] = value

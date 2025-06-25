@@ -1,4 +1,4 @@
-##!/bin/bash
+#!/bin/bash
 
 # Run IREE and capture ALL output
 RAW_OUTPUT=$(iree-run-module \
@@ -20,6 +20,6 @@ curl -s -X POST \
   -H "Authorization: Bearer ${BEARER}" \
   -H "Content-Type: application/json" \
   https://us-central1-feedmapping.cloudfunctions.net/function \
-  --data @${ARTIFACT} | jq '.'
+  --data @${ARTIFACT} | jq '.' > $HYPEROPT_PARAM
 
-cat $OUTPUT
+cat $HYPEROPT_PARAM
