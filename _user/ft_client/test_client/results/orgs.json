@@ -209,6 +209,14 @@
             }
           },
           "buy": {
+            "buy_additional_indicator": {
+              "type": "CategoricalParameter",
+              "choices": [
+                "NONE"
+              ],
+              "default": "STOCHRSI",
+              "optimize": true
+            },
             "buy_fast_dema": {
               "type": "CategoricalParameter",
               "choices": [
@@ -233,9 +241,9 @@
             },
             "buy_rsi": {
               "type": "IntParameter",
-              "low": 8,
-              "high": 38,
-              "default": 23,
+              "low": 17,
+              "high": 47,
+              "default": 32,
               "optimize": true
             },
             "buy_slow_ema": {
@@ -251,45 +259,37 @@
             },
             "buy_stoch_osc": {
               "type": "IntParameter",
-              "low": 25,
-              "high": 55,
-              "default": 40,
+              "low": 26,
+              "high": 56,
+              "default": 41,
               "optimize": true
             },
             "buy_swing_period": {
               "type": "IntParameter",
-              "low": 38,
-              "high": 68,
-              "default": 53,
+              "low": 21,
+              "high": 51,
+              "default": 36,
               "optimize": true
             },
             "period": {
               "type": "IntParameter",
-              "low": 10,
-              "high": 40,
-              "default": 25,
+              "low": 0,
+              "high": 10,
+              "default": 5,
               "optimize": true
             },
             "smoothD": {
               "type": "IntParameter",
               "low": 0,
-              "high": 0,
-              "default": 0,
+              "high": 6,
+              "default": 3,
               "optimize": true
             },
             "smoothK": {
               "type": "IntParameter",
               "low": 0,
-              "high": 2,
-              "default": 1,
-              "optimize": true
-            },
-            "buy_additional_indicator": {
-              "type": "CategoricalParameter",
-              "choices": [
-                "NONE"
-              ],
-              "default": "NONE",
+              "high": 8,
+              "default": 4,
               "optimize": true
             }
           },
@@ -359,9 +359,9 @@
             },
             "stop_duration": {
               "type": "IntParameter",
-              "low": 88,
-              "high": 118,
-              "default": 103,
+              "low": 83,
+              "high": 113,
+              "default": 98,
               "optimize": true
             },
             "trade_limit": {
