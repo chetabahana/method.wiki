@@ -2,54 +2,54 @@
   "strategy_name": "fibbo",
   "params": {
     "roi": {
-      "0": 0.298,
-      "8": 0.144,
-      "19": 0.055,
-      "34": 0
+      "0": 0.079,
+      "8": 0.031,
+      "19": 0.007,
+      "42": 0
+    },
+    "max_open_trades": {
+      "max_open_trades": 7
+    },
+    "buy": {
+      "buy_additional_indicator": "STOCHRSI",
+      "buy_fast_dema": "5",
+      "buy_fib_level": "0.786",
+      "buy_rsi": 82,
+      "buy_slow_ema": "55",
+      "buy_stoch_osc": 21,
+      "buy_swing_period": 43,
+      "period": 12,
+      "smoothD": 2,
+      "smoothK": 8
+    },
+    "sell": {
+      "sell_additional_indicator": "STOCHRSI, TTM",
+      "sell_fib_level": "0.236",
+      "sell_rsi": 234,
+      "sell_rsi_threshold": 202,
+      "sell_stoch_osc": 24
+    },
+    "protection": {
+      "cooldown_lookback": 77,
+      "lookback_period_candles": 42,
+      "low_profit_trade_limit": 63,
+      "max_drawdown_trade_limit": 32,
+      "stop_duration_candles": 166,
+      "trade_limit": 3,
+      "use_low_profit": false,
+      "use_max_drawdown_protection": true,
+      "use_stop_protection": false
     },
     "stoploss": {
-      "stoploss": -0.136
+      "stoploss": -0.349
     },
     "trailing": {
       "trailing_stop": true,
-      "trailing_stop_positive": 0.099,
-      "trailing_stop_positive_offset": 0.178,
+      "trailing_stop_positive": 0.184,
+      "trailing_stop_positive_offset": 0.266,
       "trailing_only_offset_is_reached": false
-    },
-    "max_open_trades": {
-      "max_open_trades": 100
-    },
-    "buy": {
-      "buy_additional_indicator": "BB",
-      "buy_fast_dema": "13",
-      "buy_fib_level": "0.382",
-      "buy_rsi": 47,
-      "buy_slow_ema": "144",
-      "buy_stoch_osc": 2,
-      "buy_swing_period": 97,
-      "period": 29,
-      "smoothD": 0,
-      "smoothK": 1
-    },
-    "sell": {
-      "sell_additional_indicator": "NONE",
-      "sell_fib_level": "0.382",
-      "sell_rsi": 70,
-      "sell_rsi_threshold": 64,
-      "sell_stoch_osc": 85
-    },
-    "protection": {
-      "cooldown_lookback": 2,
-      "lookback_period_candles": 4,
-      "low_profit_trade_limit": 0,
-      "max_drawdown_trade_limit": 6,
-      "stop_duration_candles": 6,
-      "trade_limit": 4,
-      "use_low_profit": true,
-      "use_max_drawdown_protection": false,
-      "use_stop_protection": true
     }
   },
   "ft_stratparam_v": 1,
-  "export_time": "2025-07-04 19:35:24.971177+00:00"
+  "export_time": "2025-07-18 23:03:11.224829+00:00"
 }
